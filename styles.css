@@ -1375,11 +1375,10 @@ p {
     padding: 22px 20px 28px;
   }
   .steps-arrow {
-    width: 40px;
-    height: 40px;
+    display: none;
   }
   .steps-slider-wrap {
-    gap: 10px;
+    gap: 0;
   }
   /* Hospital tabs: hide zh subtitle on small screens */
   .hosp-tab-zh { display: none; }
@@ -1504,6 +1503,7 @@ p {
 }
 .story-card {
   min-width: 380px;
+  width: 380px;
   flex-shrink: 0;
   background: var(--white-pure);
   border-radius: var(--radius-xl);
@@ -2462,7 +2462,24 @@ footer {
     text-align: center;
   }
   .story-card {
-    min-width: 300px;
+    /* Make card size relative to the carousel/container width
+       so it fits inside the container padding and gap correctly. */
+    min-width: calc(100% - 24px);
+    width: calc(100% - 24px);
+    flex: 0 0 calc(100% - 24px);
+    box-sizing: border-box;
+  }
+  .sc-stats {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sc-stats div:not(:last-child) {
+    border-right: none;
+    padding-right: 0;
+    margin-right: 0;
+    border-bottom: 1px solid var(--grey-200);
+    padding-bottom: 12px;
+    margin-bottom: 0;
   }
   .footer-inner {
     grid-template-columns: 1fr;
